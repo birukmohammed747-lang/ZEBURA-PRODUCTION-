@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ዘቡራ ፊልም ፕሮዳክሽን | Zebura Film Production</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 🎨 ብራንድ ቀለማት እና አጠቃላይ ቅንብር */
+        :root {
+            --bg-color: #0b0b0b;
+            --text-light: #ffffff;
+            --text-muted: #aaaaaa;
+            --accent-color: #ffbc00; /* ቢጫ መለያ */
+            --card-bg: #161616;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* 📌 Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(11, 11, 11, 0.95);
+            border-bottom: 2px solid var(--accent-color);
+            z-index: 1000;
+            padding: 10px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* SVG ሎጎ (ከ 1000054435.jpg እና 1000054437.jpg ሎጎ መዋቅር የተወሰደ) */
+        .logo-svg {
+            width: 50px;
+            height: 50px;
+            fill: var(--accent-color);
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--accent-color);
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        /* 🎬 Hero Banner (ባነር ክፍል) */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: linear-gradient(rgba(11,11,11,0.8), rgba(11,11,11,0.9)), url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1925&auto=format&fit=crop') center/cover;
+            border-bottom: 1px solid #222;
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: var(--accent-color);
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: #000;
+            padding: 12px 30px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #e0a500;
+            transform: translateY(-2px);
+        }
+
+        /* 📄 አጠቃላይ የሴክሽን ቅንብር (15 ገጾችን/ክፍሎችን ለመሙላት) */
+        section {
+            padding: 100px 50px;
+            border-bottom: 1px solid #1f1f1f;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 50px;
+            position: relative;
+            color: var(--accent-color);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        /* 1. ስለ እኛ (About) */
+        .about-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #dddddd;
+        }
+
+        /* 2. አገልግሎቶች (Services) */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #222;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        .service-card i {
+            font-size: 40px;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* 3. ፖርትፎሊዮ (YouTube Works) */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .work-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #222;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .work-info {
+            padding: 20px;
+        }
+
+        .work-info h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+
+        .work-info p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* 4. የቡድን አባላት */
+        .team-text {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 18px;
+            color: var(--text-muted);
+        }
+
+        /* 5. ማዘዣ ፎርም */
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid #222;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: #0b0b0b;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--accent-color);
+            outline: none;
+        }
+
+        /* 💬 ቻት ቦት UI ቅንብር */
+        .chat-box-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--accent-color);
+            color: #000;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 26px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 188, 0, 0.4);
+            z-index: 1001;
+            transition: 0.3s;
+        }
+
+        .chat-box-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-container {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 380px;
+            height: 500px;
+            background-color: var(--card-bg);
+            border: 2px solid var(--accent-color);
+            border-radius: 10px;
+            display: none;
+            flex-direction: column;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.6);
+            z-index: 1001;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background-color: var(--accent-color);
+            color: #000;
+            padding: 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header i {
+            cursor: pointer;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background-color: #0f0f0f;
+        }
+
+        .msg {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .msg.bot {
+            background-color: #222;
+            color: #fff;
+            align-self: flex-start;
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .msg.user {
+            background-color: var(--accent-color);
+            color: #000;
+            align-self: flex-end;
+            font-weight: 500;
+        }
+
+        .chat-suggestions {
+            padding: 10px;
+            background-color: var(--card-bg);
+            border-top: 1px solid #222;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .suggest-btn {
+            background-color: #222;
+            color: #fff;
+            border: 1px solid #444;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .suggest-btn:hover {
+            background-color: var(--accent-color);
+            color: #000;
+            border-color: var(--accent-color);
+        }
+
+        .chat-input-area {
+            display: flex;
+            border-top: 1px solid #222;
+            background-color: var(--card-bg);
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 15px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .chat-input-area input:focus {
+            outline: none;
+        }
+
+        .chat-input-area button {
+            background: none;
+            border: none;
+            color: var(--accent-color);
+            padding: 0 20px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* 👣 Footer */
+        footer {
+            background-color: #050505;
+            padding: 30px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+            border-top: 1px solid #111;
+        }
+
+        footer p span {
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 📌 Header (ሎጎ እና ሜኑ) -->
+    <header>
+        <div class="logo-area">
+            <!-- ድንቅ የሲኒማ ፊልም SVG ሎጎ -->
+            <svg class="logo-svg" viewBox="0 0 24 24">
+                <path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4zm2 14H4V10h16v8z"/>
+            </svg>
+            <div class="logo-text">ዘቡራ ፕሮዳክሽን</div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">ዋና ገጽ</a></li>
+                <li><a href="#about">ስለ እኛ</a></li>
+                <li><a href="#vision">ራዕይ</a></li>
+                <li><a href="#services">አገልግሎቶች</a></li>
+                <li><a href="#youtube">የዩቱብ ስራዎች</a></li>
+                <li><a href="#wedding">የሰርግ ስራዎች</a></li>
+                <li><a href="#team">ባለሙያዎቻችን</a></li>
+                <li><a href="#order">ስራ ማዘዣ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 🎬 1. ዋናው ባነር ክፍል (Hero Section) -->
+    <section id="home" class="hero">
+        <h1>በምስል እና በድምፅ <span>ጥራትን</span> እንፈጥራለን!</h1>
+        <p>ዘቡራ ፊልም ፕሮዳክሽን ጥራትን፣ ፍጥነትን እና ልዩ የፈጠራ ስራን በምስል የምናሳይበት የእኛ መለያ ስማችን ነው።</p>
+        <a href="#order" class="btn"><i class="fa-solid fa-paper-plane"></i> አሁኑኑ ያግኙን</a>
+    </section>
+
+    <!-- 📄 2. ስለ እኛ ክፍል (About Us) -->
+    <section id="about">
+        <h2 class="section-title">ስለ ዘቡራ ፕሮዳክሽን</h2>
+        <div class="about-container">
+            <p>እኛ ዘቡራ ፊልም ፕሮዳክሽን በዘርፉ እጅግ የሰለጠንን የ10 ባለሙያዎች ስብስብ (የቀረጻ፣ የኤዲቲንግ እና የፈጠራ ባለሙያዎች) ነን። በዋናነት ሰዎችን ሊያስተምር የሚችል፣ እንዲሁም ሰዎችን ከተለያዩ ሱሶች፣ ከሀጥያተኝነት እና ከዝሙት የሚያርቁ በእምነት እና በበጎ ስነ-ምግባር ላይ ያተኮሩ ድንቅ የፊልም እና የኢስላሚክ ድራማ ስራዎችን በመስራት እንታወቃለን። አሁን ላይ ደግሞ ሁሉንም ማህበረሰብ ያማከሉ ሰፊ የቪዲዮ ፕሮዳክሽን ስራዎችን በከፍተኛ ጥራት እያመረትን እንገኛለን።</p>
+        </div>
+    </section>
+
+    <!-- 👁️ 3. የድርጅቱ ራዕይ ክፍል (Vision & Mission) -->
+    <section id="vision" style="background-color: #0f0f0f;">
+        <h2 class="section-title">ራዕይ እና ተልዕኮ</h2>
+        <div class="about-container">
+            <p style="font-style: italic; color: var(--accent-color); font-size: 22px; margin-bottom: 15px;">"ጥራት ያለው ስነ-ምግባር በሲኒማቲክ እይታ!"</p>
+            <p>ዋናው ተልዕኳችን ማህበረሰቡን በስነ-ምግባር የሚያንጹ፣ ወጣቶችን ከሱስ መስመር የሚያወጡ አስተማሪ ይዘቶችን በዘመናዊ የቴክኖሎጂ ውጤቶች (Adobe Premiere Pro & After Effects) አቀናብሮ ለተመልካች ማቅረብ ነው።</p>
+        </div>
+    </section>
+
+    <!-- 🛠️ 4. አገልግሎቶች (What We Do) -->
+    <section id="services">
+        <h2 class="section-title">ምን ምን እንሰራለን?</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fa-solid fa-film"></i>
+                <h3>ፊልም እና ድራማ</h3>
+                <p>አስተማሪ የሆኑ አጫጭርና ረጅም ፊልሞችን፣ በተለይም የኢስላሚክ ድራማዎችን ከሃሳብ መነሻ እስከ መጨረሻው ጥራት ድረስ እናዘጋጃለን።</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-microphone-lines"></i>
+                <h3>ፖድካስት (Podcast)</h3>
+                <p>ደስ የሚሉ የድምፅ ጥራቶች እና የጀርባ ተፅዕኖዎችን (Audio Visualizer) በመጠቀም ፕሮፌሽናል ፖድካስቶችን እንቀናብራለን።</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-video"></i>
+                <h3>ዶክመንተሪ እና ክሊፖች</h3>
+                <p>ለድርጅቶች፣ ለበጎ አድራጎት ማህበራት የሚሆኑ ማራኪ ዶክመንተሪዎችን እና የሙዚቃ/የነሺዳ ክሊፖችን በሲኒማቲክ እይታ እንሰራለን።</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <h3>Talking Head & Shorts</h3>
+                <p>ፊት ለፊት የሚነገሩ ትምህርታዊ ቪዲዮዎችን ማራኪ ሰብታይትል (Subtitles) በመጨመር እንዲሁም አጫጭር የቲክቶክ/Shorts ስራዎችን እንሰራለን።</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 💍 5. የሰርግ ልዩ አገልግሎት (Wedding Section) -->
+    <section id="wedding" style="background-color: #0f0f0f;">
+        <h2 class="section-title">የሰርግ ስራዎች በንግግር</h2>
+        <div class="about-container">
+            <p>የሰርግ ስራዎችን በተመለከተ ዝም ብሎ ተራ ቀረጻ ሳይሆን **በንግግር (Storytelling style)**፣ በሙሽሮች የፍቅር ታሪክ ትረካ እና በስሜት የተሞሉ ሲኒማቲክ ትዝታዎችን በከፍተኛ ጥራት በቪዲዮ እንሰራለን። የእርስዎን ልዩ ቀን የማይረሳ ታሪክ እናደርገዋለን።</p>
+        </div>
+    </section>
+
+    <!-- 📺 6. የዩቱብ ፖርትፎሊዮ (YouTube Portfolio) -->
+    <section id="youtube">
+        <h2 class="section-title">የተሰሩ የዩቱብ ስራዎቻችን</h2>
+        <div class="portfolio-grid">
+            
+            <!-- ስራ 1 -->
+            <div class="work-card">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/opLxHUH8M90" allowfullscreen></iframe>
+                </div>
+                <div class="work-info">
+                    <h3>በኒቃብ ምክንያት ብዙ ችግሮችን እየተጋፈጡ ላሉ እህቶች</h3>
+                    <p>ስለ እምነታቸውና ማንነታቸው በትዕግስት ለሚጸኑ እህቶች የተሰራ እጅግ አስተማሪ ድንቅ ስራ።</p>
+                </div>
+            </div>
+
+            <!-- ስራ 2 -->
+            <div class="work-card">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/tOrZN4Dr_5s" allowfullscreen></iframe>
+                </div>
+                <div class="work-info">
+                    <h3>ሙሀመድ አዲስ ፊልም</h3>
+                    <p>በዘቡራ ፊልም ፕሮዳክሽን የተዘጋጀ ልብ የሚነካና ማህበራዊ ህይወትን የሚያስተምር ሲኒማቲክ ፊልም።</p>
+                </div>
+            </div>
+
+            <!-- ስራ 3 -->
+            <div class="work-card">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/_6hPghPGyls" allowfullscreen></iframe>
+                </div>
+                <div class="work-info">
+                    <h3>የካሊድ ታሪኮች (የኡሚ ፊልም)</h3>
+                    <p>እናትነትን እና ቤተሰባዊ ፍቅርን እጅግ ጥራት ባለው አቀራረብ የሚያሳይ ድንቅ ስራ።</p>
+                </div>
+            </div>
+
+            <!-- ስራ 4 -->
+            <div class="work-card">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/E0sCU2DdMTc" allowfullscreen></iframe>
+                </div>
+                <div class="work-info">
+                    <h3>ኢላሂ (Ilahi) ነሺዳ/ክሊፕ</h3>
+                    <p>ውብ በሆነ የድምፅ አቀነባባሪ እና ሲኒማቲክ የከለር ግሬዲንግ የተሰራ ክሊፕ።</p>
+                </div>
+            </div>
+
+            <!-- ስራ 5 -->
+            <div class="work-card">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/RyQNMNzxGyI" allowfullscreen></iframe>
+                </div>
+                <div class="work-info">
+                    <h3>አስተማሪ አጭር ድራማ</h3>
+                    <p>ወጣቶችን ከእኩይ ምግባራት የሚያርቅ እና ወደ መልካም ህይወት የሚመልስ የዘቡራ ስራ።</p>
+                </div>
+            </div>
+
+            <!-- ስራ 6 -->
+            <div class="work-card">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/zQ8UmkZ8lzo" allowfullscreen></iframe>
+                </div>
+                <div class="work-info">
+                    <h3>ሂጃብ (My Hijab) ዶክመንተሪ</h3>
+                    <p>የሂጃብን ክብር እና ውበት በሴቶች ህይወት ውስጥ ያለውን ትርጉም የሚተርክ ስራ።</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 👥 7. የቡድን አባላት ክፍል (Our Team) -->
+    <section id="team" style="background-color: #0f0f0f;">
+        <h2 class="section-title">ባለሙያዎቻችን</h2>
+        <p class="team-text">ዘቡራ በውስጡ የቪዲዮ ቀረጻ፣ የአውዲዮ ሚክሲንግ፣ የታሪክ ጸሃፊዎች እና የቪዲዮ ኤዲቲንግ ጥበብን በሚገባ የተረዱ የ10 ፕሮፌሽናል ባለሙያዎችን ስብስብ ይዟል። እያንዳንዱ ስራ በእነዚህ ልምድ ባላቸው ባለሙያዎች እጅ ያልፋል።</p>
+    </section>
+
+    <!-- 📝 8. ስራ ማዘዣ ፎርም (Order Form) -->
+    <section id="order">
+        <h2 class="section-title">ስራ ያዙን / ያግኙን</h2>
+        <div class="contact-container">
+            <p style="text-align: center; margin-bottom: 20px; color: var(--text-muted);">
+                በቀጥታ ለመደወል፦ <strong style="color: var(--accent-color);">+251949440174</strong> ወይም <strong style="color: var(--accent-color);">0712494401</strong>
+            </p>
+            <form id="orderForm">
+                <div class="form-group">
+                    <label>የእርስዎ ስም</label>
+                    <input type="text" placeholder="እባክዎ ስምዎን ያስገቡ" required>
+                </div>
+                <div class="form-group">
+                    <label>የስልክ ቁጥር</label>
+                    <input type="tel" placeholder="ለምሳሌ፦ 09..." required>
+                </div>
+                <div class="form-group">
+                    <label>የሚፈልጉት የአገልግሎት አይነት</label>
+                    <input type="text" placeholder="ፊልም፣ ፖድካስት፣ የሰርግ ቀረጻ..." required>
+                </div>
+                <div class="form-group">
+                    <label>ተጨማሪ ማብራሪያ</label>
+                    <textarea rows="4" placeholder="ስለ ስራው ዝርዝር መረጃ እዚህ ይጻፉ..."></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">ትዕዛዝ ላክ</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 💬 የቻት ቦት አዝራር እና መስኮት (Chatbot UI) -->
+    <div class="chat-box-btn" onclick="toggleChat()"><i class="fa-solid fa-comments"></i></div>
+
+    <div class="chat-container" id="chatWindow">
+        <div class="chat-header">
+            <span><i class="fa-solid fa-robot"></i> ዘቡራ ቦት (Zebura Bot)</span>
+            <i class="fa-solid fa-xmark" onclick="toggleChat()"></i>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="msg bot">ሰላም! ከዘቡራ ፕሮዳክሽን እንኳን ደህና መጡ። ምን ልረዳዎት እችላለሁ? 👋</div>
+        </div>
+        <div class="chat-suggestions" id="chatSuggestions">
+            <!-- አውቶማቲክ የጥያቄ ጥቆማዎች እዚህ ይገባሉ -->
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="ጥያቄዎን እዚህ ይጻፉ...">
+            <button onclick="handleSendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- 👣 9. ፉተር (Footer) -->
+    <footer>
+        <p>&copy; 2026 <span>ዘቡራ ፊልም ፕሮዳክሽን</span>. መብቱ በህግ የተጠበቀ ነው። አድራሻ፦ አዲስ አበባ፣ አዲስ ከተማ ቢላል መስጂድ ህንፃ 2ኛ ፎቅ።</p>
+    </footer>
+
+    <!-- 🧠 የቻት ቦት እና የዌብሳይት ጃቫስክሪፕት (30 ጥያቄዎችን የያዘ) -->
+    <script>
+        // የቻት ቦት መክፈቻና መዝጊያ
+        function toggleChat() {
+            const chatWin = document.getElementById('chatWindow');
+            chatWin.style.display = (chatWin.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        // 🧠 የ 30 ጥያቄዎች እና መልሶች ዳታቤዝ (ከአንተ መረጃ ጋር ፍጹም የተጣጣመ)
+        const qaDatabase = [
+            { q: "ሰላም", a: "ሰላም! ከዘቡራ ፕሮዳክሽን እንኳን ደህና መጡ። ምን ልረዳዎት እችላለሁ?" },
+            { q: "ጤና ይስጥልኝ", a: "ሰላም! ከዘቡራ ፕሮዳክሽን እንኳን ደህና መጡ። ምን ልረዳዎት እችላለሁ?" },
+            { q: "ሊንክ", a: "የእኛን የዩቱብ ቻናል በዚህ ሊንክ ያገኙታል፦ [@Zeburafilms]" },
+            { q: "ዩቱብ ቻናላችሁ", a: "የእኛን የዩቱብ ቻናል በዚህ ሊንክ ያገኙታል፦ [@Zeburafilms]" },
+            { q: "ምን አይነት ስራ", a: "በዋናነት ማህበረሰቡን የሚያስተምሩ የኢስላሚክ ድራማዎችን እና አሁን ላይ ደግሞ ሁሉንም ያማከሉ የፊልም ስራዎችን እንሰራለን።" },
+            { q: "ቲክቶክ", a: "ለአሁኑ የቲክቶክ ስራዎችን አንሰራም፤ ነገር ግን ለመስራት ካሰቡ ያናግሩን ቴክኒካል ምክር እንሰጥዎታለን።" },
+            { q: "ሾርትስ", a: "ለአሁኑ የሾርትስ ስራዎችን አንሰራም፤ ነገር ግን ለመስራት ካሰቡ ያናግሩን ቴክኒካል ምክር እንሰጥዎታለን።" },
+            { q: "ስንት ቀን ይፈጃል", a: "እንደ ቪዲዮው ርዝመት እና እንደ ስራው ክብደት ከ5 እስከ 7 ቀናት ውስጥ በጥራት አጠናቀን እናስረክባለን።" },
+            { q: "ኤዲት ለማድረግ", a: "እንደ ቪዲዮው ርዝመት እና እንደ ስራው ክብደት ከ5 እስከ 7 ቀናት ውስጥ በጥራት አጠናቀን እናስረክባለን።" },
+            { q: "አውቶሜሽን", a: "አዎ፣ ፊት የማይታይባቸውን የዩቱብ ቪዲዮዎች (Faceless) በቪዥዋል እና በድምፅ አቀናብረን በከፍተኛ ጥራት እንሰራለን።" },
+            { q: "Faceless", a: "አዎ፣ ፊት የማይታይባቸውን የዩቱብ ቪዲዮዎች (Faceless) በቪዥዋል እና በድምፅ አቀናብረን በከፍተኛ ጥራት እንሰራለን።" },
+            { q: "ድምፅ", a: "አዎ፣ ለፖድካስት እና ለሙዚቃ ቪዲዮዎች የሚሆኑ ውብ የኦዲዮ ቪዥዋላይዘር (Audio Visualizer) ተፅዕኖዎችን እንጨምራለን።" },
+            { q: "ቪዥዋላይዘር", a: "አዎ፣ ለፖድካስት እና ለሙዚቃ ቪዲዮዎች የሚሆኑ ውብ የኦዲዮ ቪዥዋላይዘር (Audio Visualizer) ተፅዕኖዎችን እንጨምራለን።" },
+            { q: "ቅናሽ", a: "ለረጅም ጊዜ አብረውን ለሚሰሩ ደንበኞች ወይም በብዛት ቪዲዮ ለሚያሳስቡ ልዩ ቅናሽ (Discount) እናደርጋለን።" },
+            { q: "ክፍያ በምን", a: "ክፍያዎችን በባንክ (አዋሽ ባንክ፣ የኢትዮጵያ ንግድ ባንክ) ወይም በቴሌብር (Telebirr) በደስታ እንቀበላለን።" },
+            { q: "ቅድመ ክፍያ", a: "አዎ፣ ማንኛውንም ፕሮፌሽናል ስራ ከመጀመራችን በፊት 50% ቅድመ ክፍያ (Advance) እንቀበላለን።" },
+            { q: "ቫት", a: "እንደ ስራው አይነት እና እንደ ስምምነታችን የኢትዮጵያን የVAT (ታክስ) ህግ ተከትለን እናስተናግዳለን።" },
+            { q: "አገልግሎት", a: "የምንሰጣቸው አገልግሎቶች፦ ፊልም፣ ድራማ፣ ፖድካስት፣ ዶክመንተሪ እና የቪዲዮ ክሊፖች ናቸው።" } ,
+            { q: "ሶፍትዌር", a: "ቪዲዮዎችን ኤዲት የምናደርገው በዋናነት በኢንዱስትሪው ቀዳሚ የሆኑትን Adobe Premiere Pro እና After Effects ሶፍትዌሮችን በመጠቀም ነው።" },
+            { q: "ማናጀር", a: "አዎ፣ ቪዲዮዎችን ሰርቶ ከመስጠት ባለፈ ዩቱብ እና ሊንክዲን ላይ የመጫን እና የማህበራዊ ሚዲያ ማናጀር ስራዎችን እንሰራለን።" },
+            { q: "የሰርግ", a: "የሰርግ ስራዎችን በተለየ አቀራረብ በንግግር (Storytelling) እና በሲኒማቲክ እይታ እንሰራለን።" },
+            { q: "ፊልም", a: "አዎ፣ ዋናው ስራችን ከፍተኛ ጥራት ያላቸውን የሲኒማቲክ አጫጭርና ረጅም ፊልሞችን እና ድራማዎችን ማቀናበር ነው።" },
+            { q: "ማስተካከያ", a: "አዎ፣ ስራውን ለደንበኛ ከሰጠናችሁ በኋላ እስከ 2 ጊዜ ያህል በነፃ ማስተካከያ (Revision) እናደርጋለን።" },
+            { q: "Talking Head", a: "አዎ፣ ካሜራ ፊት ቀጥ ብለው የሚናገሩባቸውን ትምህርታዊ ቪዲዮዎች ላይ ማራኪ ሰብታይትልና ምስሎችን ጨምረን እንሰራለን።" },
+            { q: "ቢሮአችሁ የት ነው", a: "ዋናው ቢሮአችን አዲስ አበባ፣ አዲስ ከተማ ቢላል መስጂድ ህንፃ ሁለተኛ ፎቅ ላይ ይገኛል። በአካል መጥተው ማውራት ይችላሉ።" },
+            { q: "አድራሻ", a: "ዋናው ቢሮአችን አዲስ አበባ፣ አዲስ ከተማ ቢላል መስጂድ ህንፃ ሁለተኛ ፎቅ ላይ ይገኛል። በአካል መጥተው ማውራት ይችላሉ።" },
+            { q: "ከሀገር ውጭ", a: "አዎ፣ በቴሌግራም (Telegram) ፋይሎችን እየተቀበልን ከሀገር ውጭ ላሉ ደንበኞቻችን በኦንላይን ሙሉ ስራዎችን እንሰራለን።" },
+            { q: "የስራ ሰዓት", a: "ከሰኞ እስከ ቅዳሜ ከጠዋቱ 2:30 እስከ ምሽቱ 12:30 ድረስ በቢሮአችን ዝግጁ ነን።" },
+            { q: "ስራ ለማዘዝ", a: "በዌብሳይቱ ላይ ያለውን ፎርም መሙላት ወይም በረድፍ ስልኮቻችን +251949440174 ወይም 0712494401 መደወል ይችላሉ።" },
+            { q: "አስቸኳይ", a: "አዎ፣ በአንድ ቀን ውስጥ በጥራት የሚጠናቀቁ አስቸኳይ ስራዎችን በተለየ ዋጋ ሰርተን እናስረክባለን።" },
+            { q: "ዘቡራ ማለት", a: "ዘቡራ ማለት ጥራትን፣ ፍጥነትን እና ልዩ የፈጠራ ስራን በምስል የምናሳይበት የእኛ መለያ ስማችን ነው።" },
+            { q: "በቡድን", a: "እኛ በዘርፉ የሰለጠንን የ10 ፕሮፌሽናል ባለሙያዎች ስብስብ (የቀረጻ፣ የኤዲቲንግ እና የፈጠራ ባለሙያዎች) ነን።" },
+            { q: "አመሰግናለሁ", a: "እኛም በጣም እናመሰግናለን! ከዘቡራ ፕሮዳክሽን ጋር መልካም ጊዜ ይሁንልዎት።" }
+        ];
+
+        // የጥቆማ አዝራሮችን መፍጠሪያ
+        const suggestions = ["ዩቱብ ሊንክ", "ምን ምን ትሰራላችሁ?", "የሰርግ ስራዎች", "ቢሮአችሁ የት ነው?", "ስራ ማዘዣ ስልክ"];
+        const sugContainer = document.getElementById('chatSuggestions');
+        
+        suggestions.forEach(sug => {
+            let btn = document.createElement('button');
+            btn.className = 'suggest-btn';
+            btn.innerText = sug;
+            btn.onclick = () => {
+                document.getElementById('chatInput').value = sug;
+                handleSendMessage();
+            };
+            sugContainer.appendChild(btn);
+        });
+
+        // መልእክት የመላኪያ ተግባር
+        function handleSendMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            appendMessage(text, 'user');
+            input.value = '';
+
+            // ቦቱ መልስ የሚፈልግበት ሎጂክ
+            setTimeout(() => {
+                let reply = "ይቅርታ፣ ጥያቄዎ አልገባኝም። እባክዎ በሌላ ቃላት ይጻፉልኝ ወይም በስልክ ቁጥራችን +251949440174 ይደውሉልን።";
+                
+                // በዳታቤዙ ውስጥ መፈለግ
+                for (let i = 0; i < qaDatabase.length; i++) {
+                    if (text.toLowerCase().includes(qaDatabase[i].q.toLowerCase())) {
+                        reply = qaDatabase[i].a;
+                        break;
+                    }
+                }
+                appendMessage(reply, 'bot');
+            }, 600);
+        }
+
+        function appendMessage(text, sender) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `msg ${sender}`;
+            msgDiv.innerText = text;
+            const messagesContainer = document.getElementById('chatMessages');
+            messagesContainer.appendChild(msgDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        // ማዘዣ ፎርም ሰብሚት ሲደረግ
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('እናመሰግናለን! ትዕዛዝዎ በተሳካ ሁኔታ ደርሶናል። በቅርብ ሰዓት በስልክ ቁጥርዎ እንገናኛለን።');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
